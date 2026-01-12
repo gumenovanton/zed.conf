@@ -1,0 +1,106 @@
+{
+  "ar": {
+    "prefix": "ar",
+    "body": "($1)=>$2"
+  },
+  "an": {
+    "prefix": "an",
+    "body": "($1){$2}"
+  },
+  "app": {
+    "prefix": "app",
+    "body": [
+      "import 'package:flutter/material.dart';",
+      "",
+      "class $1 extends StatelessWidget {",
+      "  const $1({super.key});",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return MaterialApp(home: const $2());",
+      "  }",
+      "}",
+      "",
+      "class $2 extends StatelessWidget {",
+      "  const $2({super.key});",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return Scaffold(",
+      "      appBar: AppBar(title: const Text('Contacts')),",
+      "      body: const Center(child: Text('Contacts')),",
+      "    );",
+      "  }",
+      "}"
+    ]
+  },
+  "at": {
+    "prefix": "at",
+    "body": "// ATTANTION: $1"
+  },
+  "pt": {
+    "prefix": "pt",
+    "body": [
+      "import 'package:flutter/material.dart';",
+      "import 'package:ntex/ui/core/components/app_text.dart';",
+      "class $1 extends StatelessWidget {",
+      "const $1({super.key});",
+      "@override",
+      "Widget build(BuildContext context) {",
+      "return AppText('$1');",
+      "}",
+      "}"
+    ]
+  },
+  "slw": {
+    "prefix": "slw",
+    "body": [
+      "import 'package:flutter/material.dart';",
+      "",
+      "class $1 extends StatelessWidget {",
+      "  const $1({super.key});",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return $2;",
+      "  }",
+      "}"
+    ]
+  },
+  "sfw": {
+    "prefix": "sfw",
+    "body": [
+      "import 'package:flutter/material.dart';",
+      "",
+      "class $1 extends StatefulWidget{",
+      "  const $1 ({super.key});",
+      "",
+      "  @override",
+      "  State<$1> createState()=> _$1State();",
+      "}",
+      "",
+      "class _$1State extends State<$1>{",
+      "  @override",
+      "  Widget build(BuildContext context){",
+      "    return Container();",
+      "  }",
+      "}"
+    ]
+  },
+  "to": {
+    "prefix": "to",
+    "body": "Theme.of(context).$1"
+  },
+  "td": {
+    "prefix": "td",
+    "body": "// TODO: $1"
+  },
+  "wi": {
+    "prefix": "wi",
+    "body": "$1($2),"
+  },
+  "ws": {
+    "prefix": "ws",
+    "body": "$1($2);"
+  }
+}

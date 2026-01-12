@@ -1,0 +1,48 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "allow_rewrap": "in_comments",
+  "soft_wrap": "none",
+  "autosave": "on_window_change",
+  "vertical_scroll_margin": 999,
+  "inlay_hints": {
+    "show_type_hints": false,
+    "show_value_hints": false,
+    "show_other_hints": false,
+    "show_parameter_hints": false,
+    "enabled": false,
+  },
+  "show_edit_predictions": false,
+  "git_panel": {
+    "collapse_untracked_diff": false,
+  },
+  "snippet_sort_order": "top",
+  "extend_comment_on_newline": false,
+  "relative_line_numbers": "enabled",
+  "icon_theme": "Monospace Icon Theme - Dark",
+  "vim_mode": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "ANG Dark",
+  },
+  "project_panel": {
+    "auto_fold_dirs": true,
+  },
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "gofumpt": true,
+      },
+    },
+  },
+  "format_on_save": "on",
+}

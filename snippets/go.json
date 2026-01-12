@@ -1,0 +1,282 @@
+{
+  "w": {
+    "prefix": "w",
+    "body": [
+      "const where = \"$1\"",
+      "logger := rr.logger.With(slog.String(\"where\", where))"
+    ]
+  },
+  "info": {
+    "prefix": "info",
+    "body": [
+      "logger.Info(\"$1\""
+    ]
+  },
+  "deb": {
+    "prefix": "deb",
+    "body": [
+      "logger.Debug(\"$1\", slog.$2)"
+    ]
+  },
+  "lerr": {
+    "prefix": "lerr",
+    "body": "logger.Error(\"$1\", slog.String(\"error\", err.Error()))"
+  },
+  "p": {
+    "prefix": "p",
+    "body": "fmt.Println($0)"
+  },
+  "pf": {
+    "prefix": "pf",
+    "body": "fmt.Printf(\"$0\")"
+  },
+  "pi": {
+    "prefix": "pi",
+    "body": "fmt.Println(\"in$0\")"
+  },
+  "e": {
+    "prefix": "e",
+    "body": "errors.New(\"$0\")"
+  },
+  "ie": {
+    "prefix": "ie",
+    "body": [
+      "if err!=nil{",
+      "    $1",
+      "}"
+    ]
+  },
+  "ieis": {
+    "prefix": "ieis",
+    "body": [
+      "if errors.Is(err, $1){",
+      "$2",
+      "}"
+    ]
+  },
+  "iee": {
+    "prefix": "iee",
+    "body": [
+      "if err:=$1; err!=nil{",
+      "}"
+    ]
+  },
+  "s": {
+    "prefix": "s",
+    "body": [
+      "type $1 struct{",
+      "}"
+    ]
+  },
+  "sc": {
+    "prefix": "sc",
+    "body": [
+      "type $1 struct{",
+      "}",
+      "",
+      "func New($3) *$1{",
+      "    return &$1{$4}",
+      "}"
+    ]
+  },
+  "td": {
+    "prefix": "td",
+    "body": "// TODO: $1"
+  },
+  "i": {
+    "prefix": "i",
+    "body": [
+      "type $1 interface{",
+      "    $2",
+      "}"
+    ]
+  },
+  "m": {
+    "prefix": "m",
+    "body": [
+      "func (rr *$1) $2($3) $4 {",
+      "}"
+    ]
+  },
+  "mh": {
+    "prefix": "mh",
+    "body": [
+      "func (rr *Handler) $1(w http.ResponseWriter, r *http.Request){",
+      "}"
+    ]
+  },
+  "f": {
+    "prefix": "f",
+    "body": [
+      "func $1($2) $3 {",
+      "}"
+    ]
+  },
+  "c": {
+    "prefix": "c",
+    "body": [
+      "// $0"
+    ]
+  },
+  "et": {
+    "prefix": "et",
+    "body": "//go:generate easytags \\$GOFILE"
+  },
+  "ok": {
+    "prefix": "ok",
+    "body": [
+      "if !ok{",
+      "    $1",
+      "}"
+    ]
+  },
+  "rv": {
+    "prefix": "rv",
+    "body": "return $1"
+  },
+  "re": {
+    "prefix": "re",
+    "body": "return err"
+  },
+  "rne": {
+    "prefix": "rne",
+    "body": "return nil, err"
+  },
+  "rve": {
+    "prefix": "rve",
+    "body": "return $1, err"
+  },
+  "rvn": {
+    "prefix": "rvn",
+    "body": "return $1, nil"
+  },
+  "rn": {
+    "prefix": "rn",
+    "body": "return nil"
+  },
+  "rnn": {
+    "prefix": "rnn",
+    "body": "return nil, nil"
+  },
+  "rnv": {
+    "prefix": "rnv",
+    "body": "return nil, $1"
+  },
+  "rw": {
+    "prefix": "rw",
+    "body": "return fmt.Errorf(\"%s - $2: %w\", where, err)"
+  },
+  "rvw": {
+    "prefix": "rvw",
+    "body": "return $1, fmt.Errorf(\"%s - $2: %w\", where, err)"
+  },
+  "rng": {
+    "prefix": "rng",
+    "body": "return nil, status.Error(codes.$1, \"$2\")"
+  },
+  "sw": {
+    "prefix": "sw",
+    "body": [
+      "// @summary $1",
+      "// @Tags $2",
+      "// @Description $3",
+      "// @ID $4",
+      "// @Accept $5",
+      "// @Produce $6",
+      "// @Param ${7:name} ${8:source} ${9:type} ${10:required_bool} ${11:\"description\"}",
+      "// @Success ${12:status_code} {${13:type}} ${14:type}",
+      "// @Failure ${15:status_code} {${16:type}} ${17:type}",
+      "// @Router /$18 [${19:method}]"
+    ]
+  },
+  "hdlr": {
+    "prefix": "hdlr",
+    "body": [
+      "package handler",
+      "type Service interface {",
+      "}",
+      "",
+      "type Handler struct {",
+      "svc Service",
+      "rsp respondent.Responder",
+      "}",
+      "func New(svc Service, rsp respondent.Responder) *Handler {",
+      "return &Handler{",
+      "svc: svc,",
+      "rsp: rsp,",
+      "}",
+      "}"
+    ]
+  },
+  "svc": {
+    "prefix": "svc",
+    "body": [
+      "package svc ",
+      "type Repo interface {",
+      "}",
+      "",
+      "type Service struct {",
+      "repo   Repo",
+      "logger *slog.Logger",
+      "}",
+      "func New(repo Repo, logger *slog.Logger) *Service {",
+      "return &Service{",
+      "repo:   repo,",
+      "logger: logger,",
+      "}",
+      "}"
+    ]
+  },
+  "repo": {
+    "prefix": "repo",
+    "body": [
+      "package repo",
+      "type Repository struct {",
+      "*pgxpool.Pool",
+      "logger *slog.Logger",
+      "}",
+      "func New(pool *pgxpool.Pool, logger *slog.Logger) *Repository {",
+      "return &Repository{",
+      "Pool:     pool,",
+      "logger: logger,",
+      "}",
+      "}"
+    ]
+  },
+  "ve": {
+    "prefix": "ve",
+    "body": "$1, err:= $2"
+  },
+  "vv": {
+    "prefix": "vv",
+    "body": "$1, $2 := $3"
+  },
+  "v": {
+    "prefix": "v",
+    "body": "$1 := $2"
+  },
+  "rr": {
+    "prefix": "rr",
+    "body": "impl 'rr *$1' $2 | wl-copy"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if $1 {",
+      "$2",
+      "}"
+    ]
+  },
+  "ctx": {
+    "prefix": "ctx",
+    "body": "ctx context.Context, "
+  },
+  "n": {
+    "prefix": "n",
+    "body": [
+      "func New($1) $2{",
+      "return $3",
+      "}$4"
+    ]
+  }
+}
